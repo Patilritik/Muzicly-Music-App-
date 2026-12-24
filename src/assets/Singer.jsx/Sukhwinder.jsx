@@ -1,14 +1,7 @@
-// import React from 'react'
-import MusicList from '../Music/MusicList'
+import MusicList from "../Music/MusicList";
 
-import React from 'react'
+const songs = [{ name: "Ramta Jogi", route: "/Sukhwinder Singh/Ramta Jogi" }];
 
-function Sukhwinder() {
-  return (
-  
-       <MusicList first="Ramta Jogi" />
-  )
+export default function Sukhwinder() {
+    return <MusicList singer="Sukhwinder Singh" image="/Images/sukhwinder.jpg" songs={songs} />;
 }
-
-export default Sukhwinder
-

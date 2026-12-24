@@ -1,23 +1,15 @@
-import React from "react";
+import { Link } from "react-router-dom";
 
 export default function Header() {
-
     return (
-        <>
-
-            <h2 class="flex flex-row flex-nowrap items-center mt-5 "> 
-                    
-                <span class="flex-grow block border-t border-black "> </span>
-                <span class="flex  mx-4 px-4 py-2.5 text-4xl rounded-2xl leading-none font-medium bg-black text-white hover:shadow-lg hover:shadow-blue-300 transition duration-200 hover:scale-110 ">
-                 Muzicly  <img src="/Images/listen.png" className=" ml-2 bg-transparent w-10 h-10 "  /> 
+        <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
+            <Link to="/" className="flex items-center gap-3 text-xl font-bold tracking-tight text-white sm:text-2xl">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-violet-400/15 text-violet-300" aria-hidden="true">
+                    ♪
                 </span>
-                
-                <span class="flex-grow block border-t border-black"></span>
-               
-
-
-            </h2>
-
-        </>
-    )
+                Muzicly
+            </Link>
+            <span className="hidden text-sm text-slate-400 sm:block">A little music, a better day.</span>
+        </header>
+    );
 }

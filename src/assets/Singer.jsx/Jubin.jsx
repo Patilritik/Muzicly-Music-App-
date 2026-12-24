@@ -1,14 +1,10 @@
-import React from 'react'
-import MusicList from '../Music/MusicList'
-function Jubin() {
-    return (
-        <div>
-            {/* <h1>Jubin</h1> */}
-            <MusicList first="Raatan Lambiya" audio1="https://pagalfree.com/musics/128-Raataan%20Lambiyan%20-%20Shershaah%20128%20Kbps.mp3"
-                second="Dil Jaaniya" audio2="https://pagalfree.com/musics/128-Dil%20Jaaniye%20-%20Khandaani%20Shafakhana%20128%20Kbps.mp3"
-            />
-        </div>
-    )
-}
+import MusicList from "../Music/MusicList";
 
-export default Jubin
+const songs = [
+    { name: "Raataan Lambiyan", route: "/Jubin Nautiyal/Raatan Lambiya" },
+    { name: "Dil Jaaniya", route: "/Jubin Nautiyal/Dil Jaaniya" },
+];
+
+export default function Jubin() {
+    return <MusicList singer="Jubin Nautiyal" image="/Images/JUBIN.jpg" songs={songs} />;
+}

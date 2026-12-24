@@ -1,17 +1,10 @@
-import React from 'react'
-import MusicList from '../Music/MusicList'
-function Atif() {
-    return (
-        <div>
-            {/* <h1>Atif</h1> */}
-            <MusicList first="Dil Diyan Gallan" 
-                second="Tu Jane Na" 
-                // third="Dil Diyan Gallan" audio3="/src/assets/Songs/Dil-Diyan-Gallan(PaglaSongs).mp3"
-                // fourth="Dil Diyan Gallan" audio4="/src/assets/Songs/Dil-Diyan-Gallan(PaglaSongs).mp3"
-                // fifth="Dil Diyan Gallan" audio5="/src/assets/Songs/Dil-Diyan-Gallan(PaglaSongs).mp3"
-            />
-        </div>
-    )
-}
+import MusicList from "../Music/MusicList";
 
-export default Atif
+const songs = [
+    { name: "Dil Diyan Gallan", route: "/Atif Aslam/Dil Diyan Gallan" },
+    { name: "Tu Jaane Na", route: "/Atif Aslam/Tu Jane Na" },
+];
+
+export default function Atif() {
+    return <MusicList singer="Atif Aslam" image="/Images/Atif.jpg" songs={songs} />;
+}

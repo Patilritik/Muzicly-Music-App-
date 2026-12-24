@@ -1,23 +1,13 @@
-import React from 'react'
-import MusicList from '../Music/MusicList'
-import PlayMusicInterface from '../Music/PlayMusicInterface'
+import MusicList from "../Music/MusicList";
 
-function Arijit() {
-  
+const songs = [
+    { name: "Phir Mohabbat", route: "/Arijit-Singh/Phir Mohabbat" },
+    { name: "Kesariya", route: "/Arijit-Singh/Kesariya" },
+    { name: "Apna Bana Le", route: "/Arijit-Singh/Apna bana le" },
+    { name: "O Mahi O Mahi", route: "/Arijit-Singh/O Mahi O mahi" },
+    { name: "Tum Hi Ho", route: "/Arijit-Singh/Tum hi ho" },
+];
 
-  return (
-    <div>
-      {/* <h1>Arijit</h1> */}
-      <MusicList first="Phir Mohabbat"
-        second="Kesariya"
-        third="Apna bana le"
-        fourth="O Mahi O mahi"
-        fifth="Tum hi ho"
-
-      />
-      
-    </div>
-  )
+export default function Arijit() {
+    return <MusicList singer="Arijit Singh" image="/Images/ArijitSingh1280821.jpg" songs={songs} />;
 }
-
-export default Arijit

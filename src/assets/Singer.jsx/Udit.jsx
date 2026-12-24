@@ -1,14 +1,10 @@
-import React from 'react'
-import MusicList from '../Music/MusicList'
-function Udit() {
-    return (
-        <div>
-            {/* <h1>Udit</h1> */}
-            <MusicList first="Ae mere Humsafar" second="Dil ne ye kaha he"
+import MusicList from "../Music/MusicList";
 
-            />
-        </div>
-    )
+const songs = [
+    { name: "Ae Mere Humsafar", route: "/Udit Narayan/Ae mere Humsafar" },
+    { name: "Dil Ne Ye Kaha Hai", route: "/Udit Narayan/Dil ne ye kaha he" },
+];
+
+export default function Udit() {
+    return <MusicList singer="Udit Narayan" image="/Images/udit.jpg" songs={songs} />;
 }
-
-export default Udit

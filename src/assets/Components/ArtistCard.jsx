@@ -1,34 +1,29 @@
+import { useNavigate } from "react-router-dom";
 
-import React from "react"
-import { useNavigate } from "react-router-dom"
-export default function ArtistCard(props) {
+// The app's JavaScript components use untyped props without runtime validators.
+// eslint-disable-next-line react/prop-types
+export default function ArtistCard({ name, route, image, songs }) {
     const navigate = useNavigate();
-    const handleClick = () => {
-        navigate(props.name)
-    }
 
     return (
-        <>
-            <button onClick={handleClick}>
-
-                <div
-                    class='rounded-full my-10 relative overflow-hidden w-60 h-60  cursor-pointer text-2xl font-bold  bg-top bg-cover' style={{ backgroundImage: `url(${props.image})` }}
-                >
-                    <div class="z-10 absolute w-full h-full peer"></div>
-                    <div
-                        class="opacity-50 absolute peer-hover:-top-20 peer-hover:-left-16 peer-hover:w-[140%] peer-hover:h-[140%] -top-32 -left-16 w-32 h-44 rounded-full bg-purple-300 transition-all duration-500"
-                    ></div>
-                    <div
-                        class="opacity-50 absolute flex text-xl text-center items-end justify-end peer-hover:right-0 peer-hover:rounded-b-none peer-hover:bottom-0 peer-hover:items-center peer-hover:justify-center peer-hover:w-full peer-hover:h-full -bottom-32 -right-16 w-36 h-44 rounded-full bg-purple-300 transition-all duration-500"
-                    >
-                        {props.name}<br />
-                    </div>
-
-                </div>
-            </button>
-
-        </>
-    )
-
-
+        <button
+            type="button"
+            onClick={() => navigate(route)}
+            className="group overflow-hidden rounded-2xl border border-white/10 bg-slate-900/70 text-left transition hover:-translate-y-1 hover:border-violet-400/60 hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
+            aria-label={`Browse ${name}, ${songs} ${songs === 1 ? "song" : "songs"}`}
+        >
+            <div className="aspect-square overflow-hidden bg-slate-800">
+                <img
+                    src={image}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+            </div>
+            <div className="p-3 sm:p-4">
+                <h3 className="truncate font-semibold text-white">{name}</h3>
+                <p className="mt-1 text-sm text-slate-400">{songs} {songs === 1 ? "song" : "songs"}</p>
+            </div>
+        </button>
+    );
 }
